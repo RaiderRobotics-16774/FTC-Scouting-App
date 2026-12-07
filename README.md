@@ -6,7 +6,12 @@ One sheet = one robot in one match. Scouts fill in the match, team, and alliance
 
 ## At an event
 
-**Before the event (online, once per phone):** open the team's GitHub Pages link on every phone, on both the scouting sheet and the master list, so they're stored for offline use. "Add to Home Screen" makes them easy to find.
+**Before the event (online, once per phone):** open the team's GitHub Pages link on every phone and install it as an app, with the robot icon on the home screen:
+
+- **Android / Chrome / Edge:** tap **Install app** in the top bar (or the browser menu's *Install app*).
+- **iPhone / iPad:** in Safari tap **Share → Add to Home Screen**. The Install app button shows these steps.
+
+Open the app once after installing, and visit the master list too, so everything is stored for offline use. Long-pressing the icon on Android offers a **Master list** shortcut.
 
 **Scouts, every match:**
 1. Fill in the sheet. A draft is kept automatically, so a refresh won't lose it.
@@ -41,6 +46,8 @@ Plain HTML, CSS, and JavaScript with no build step. Node 18+ is only needed for 
 | `transfer.js` | QR transfer format: compress, split into parts, reassemble |
 | `report.js` | Team summary and CSV |
 | `sw.js` | Service worker for offline use (bump `CACHE_VERSION` when the file list changes) |
+| `manifest.webmanifest`, `pwa.js` | Installable app: name, icons, theme color, Install app button |
+| `icons/` | App icons: `robot.svg` (vector mascot traced from `robot-source.png`) and the PNG sizes made from it |
 | `styles.css` | Screen, small-screen, and print styles |
 | `vendor/` | QR libraries (qrcode-generator, jsQR); see `vendor/README.md` |
 | `design/` | Phone UI mockup (`mobile-mockup.html` and its PNG) |

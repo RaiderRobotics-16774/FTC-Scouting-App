@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" fill="#ffc82c"/><g transform="translate(256 256) scale(0.66) translate(-271 -235)"><g stroke="#000" stroke-linejoin="round">
+    <path d="M269,84 V39 H346" fill="none" stroke-width="5"/>
+    <circle cx="376" cy="59" r="32.5" fill="#f36f24" stroke-width="4.5"/>
+    <circle cx="266" cy="151" r="66" fill="#737373" stroke-width="2.5"/>
+    <rect x="78.5" y="148" width="384.5" height="299" fill="#737373" stroke-width="3"/>
+    <circle cx="164" cy="270" r="62.5" fill="#fff" stroke-width="2.5"/>
+    <circle cx="369" cy="270" r="62.5" fill="#fff" stroke-width="2.5"/>
+    <circle cx="149" cy="262" r="29" fill="#f36f24" stroke="none"/>
+    <circle cx="352" cy="262" r="29" fill="#f36f24" stroke="none"/>
+    <circle cx="146" cy="256" r="12.5" fill="#000" stroke="none"/>
+    <circle cx="349" cy="256" r="12.5" fill="#000" stroke="none"/>
+    <circle cx="140" cy="251" r="4.5" fill="#fff" stroke="none"/>
+    <circle cx="343" cy="251" r="4.5" fill="#fff" stroke="none"/>
+    <rect x="157" y="341" width="228" height="84" fill="#000" stroke="none"/>
+    <rect x="169" y="353" width="51" height="60" fill="#f36f24" stroke="none"/>
+    <rect x="237" y="353" width="69" height="60" fill="#f36f24" stroke="none"/>
+    <rect x="321" y="353" width="51" height="60" fill="#f36f24" stroke="none"/>
+  </g></g>
+</svg>

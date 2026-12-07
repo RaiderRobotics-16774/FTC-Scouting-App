@@ -548,8 +548,4 @@
 
   restore();
   renderAll();
-
-  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
-    navigator.serviceWorker.register("sw.js").catch(function () { /* offline cache is optional */ });
-  }
 })();

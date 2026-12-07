@@ -553,6 +553,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .btn--primary[disabled] { background: var(--ink); color: #fff; }
 
 .btn--link { display: inline-flex; align-items: center; text-decoration: none; }
+.btn[hidden] { display: none; }
 
 label.btn { display: inline-flex; align-items: center; }
 input.visually-hidden:focus-visible + *,

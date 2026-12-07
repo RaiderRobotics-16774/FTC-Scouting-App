@@ -6,7 +6,7 @@
   "license": "UNLICENSED",
   "scripts": {
     "start": "node scripts/serve.js",
-    "lint": "node -e \"for (const f of ['schema.js','state.js','transfer.js','report.js','app.js','master.js','sw.js','scripts/serve.js']) require('child_process').execFileSync(process.execPath, ['--check', f], {stdio: 'inherit'})\"",
+    "lint": "node -e \"for (const f of ['schema.js','state.js','transfer.js','report.js','app.js','master.js','sw.js','pwa.js','scripts/serve.js']) require('child_process').execFileSync(process.execPath, ['--check', f], {stdio: 'inherit'})\"",
     "test": "node --test test/*.test.js",
     "check": "npm run lint && npm test"
   },
