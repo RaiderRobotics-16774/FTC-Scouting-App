@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOBUZZ Match Scouting Sheet</title>
+  <meta name="description" content="Digital match scouting sheet for the 2026-2027 FIRST Tech Challenge game BIOBUZZ.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-bar" aria-label="Sheet actions">
+    <div class="app-bar__inner">
+      <p class="save-status" id="save-status" role="status" aria-live="polite">Changes save on this device.</p>
+      <div class="app-bar__actions">
+        <button type="button" class="btn btn--primary" id="save-entry-btn">Save entry</button>
+        <button type="button" class="btn" id="new-entry-btn">New entry</button>
+        <button type="button" class="btn" id="saved-btn">Saved <span id="saved-count">(0)</span></button>
+        <button type="button" class="btn" id="print-btn">Print</button>
+        <a class="btn btn--link" href="master.html">Master list</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <form class="sheet" id="scout-form" data-alliance="none" autocomplete="off" novalidate>
+      <div class="sheet__head">
+        <h1 class="sheet__title">BIOBUZZ Match Scouting Sheet</h1>
+        <p class="sheet__subtitle">FTC 2026&ndash;2027 &middot; one robot per sheet</p>
+      </div>
+
+      <!-- Identification -->
+      <section class="id-row" aria-label="Match identification">
+        <div class="line-field line-field--match">
+          <label for="matchNumber">Match #</label>
+          <input id="matchNumber" name="matchNumber" type="text" inputmode="numeric" maxlength="6">
+        </div>
+        <div class="line-field line-field--scouts">
+          <label for="scouts">Scout(s)</label>
+          <input id="scouts" name="scouts" type="text" maxlength="80">
+        </div>
+        <div class="line-field line-field--team">
+          <label for="teamNumber">Team #</label>
+          <input id="teamNumber" name="teamNumber" type="text" inputmode="numeric" maxlength="6">
+        </div>
+        <fieldset class="alliance">
+          <legend>Alliance</legend>
+          <label class="alliance__opt alliance__opt--red">
+            <input type="radio" name="alliance" value="red">
+            <span>Red</span>
+          </label>
+          <span class="alliance__sep" aria-hidden="true">/</span>
+          <label class="alliance__opt alliance__opt--blue">
+            <input type="radio" name="alliance" value="blue">
+            <span>Blue</span>
+          </label>
+        </fieldset>
+      </section>
+
+      <div class="sheet__body">
+        <!-- Checklists (BIOBUZZ Competition Manual, section 10) -->
+        <div class="checklists">
+          <fieldset class="checks checks--auto">
+            <legend>Autonomous <span class="legend-note">first 30 s</span></legend>
+            <label><input type="checkbox" name="auto" value="leave"> LEAVE: moved off the wall</label>
+            <label><input type="checkbox" name="auto" value="launched-preload"> Launched pre-load pollen</label>
+            <label><input type="checkbox" name="auto" value="hive-tip"> Caused a HIVE TIP</label>
+            <label><input type="checkbox" name="auto" value="collected-pollen"> Collected more pollen</label>
+            <label><input type="checkbox" name="auto" value="park"> PARK in loading zone</label>
+            <label><input type="checkbox" name="auto" value="crossed-midline"> Crossed to opponent side</label>
+            <label><input type="checkbox" name="auto" value="no-auto"> No auto / did not move</label>
+          </fieldset>
+
+          <fieldset class="checks checks--intake">
+            <legend>Intake</legend>
+            <label><input type="checkbox" name="intake" value="floor-pollen"> Pollen off the floor</label>
+            <label><input type="checkbox" name="intake" value="flower-pollen"> Pollen from flower bottom</label>
+            <label><input type="checkbox" name="intake" value="loading-zone-nectar"> Nectar from loading zone</label>
+            <label><input type="checkbox" name="intake" value="holds-four"> Holds 4 pieces at once</label>
+            <label><input type="checkbox" name="intake" value="drops"> Often drops pieces</label>
+          </fieldset>
+
+          <fieldset class="checks checks--shooting">
+            <legend>Shooting</legend>
+            <label><input type="checkbox" name="shooting" value="launches-cell"> Launches into upward cell</label>
+            <label><input type="checkbox" name="shooting" value="accurate"> Accurate launches</label>
+            <label><input type="checkbox" name="shooting" value="long-range"> Launches from long range</label>
+            <label><input type="checkbox" name="shooting" value="teleop-tips"> Drove HIVE TIPS in teleop</label>
+            <label><input type="checkbox" name="shooting" value="slow-aim"> Slow to line up launches</label>
+          </fieldset>
+
+          <fieldset class="checks checks--endgame">
+            <legend>Endgame <span class="legend-note">last 60 s</span></legend>
+            <label><input type="checkbox" name="endgame" value="nectar-flower"> Placed nectar in a flower</label>
+            <label><input type="checkbox" name="endgame" value="owned-flower"> Owned a flower (top nectar)</label>
+            <label><input type="checkbox" name="endgame" value="garden"> Moved pieces to garden</label>
+            <label><input type="checkbox" name="endgame" value="park"> PARK in loading zone</label>
+          </fieldset>
+
+          <fieldset class="checks checks--defense">
+            <legend>Defense</legend>
+            <label><input type="checkbox" name="defense" value="played"> Played defense</label>
+            <label><input type="checkbox" name="defense" value="effective"> Defense was effective</label>
+            <label><input type="checkbox" name="defense" value="handles-defense"> Handled being defended</label>
+            <label><input type="checkbox" name="defense" value="fouls"> Drew fouls / card</label>
+          </fieldset>
+        </div>
+
+        <!-- Field diagram: schematic of the BIOBUZZ field (manual Figures 9-2, 10-2) -->
+        <section class="field" aria-labelledby="field-heading">
+          <div class="field__head">
+            <h2 id="field-heading" class="section-label">Field &middot; robot start position</h2>
+            <button type="button" class="btn btn--small" id="clear-marker">Clear marker</button>
+          </div>
+
+          <svg id="field-svg" class="field__svg" viewBox="0 0 480 332" role="application" tabindex="0"
+               aria-label="BIOBUZZ field diagram, audience at the bottom. Marks where the scouted robot started."
+               aria-describedby="marker-status field-help">
+            <defs>
+              <marker id="arrow-magenta" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,0 L8,4 L0,8 z" class="fill-magenta"/>
+              </marker>
+              <marker id="arrow-green" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,0 L8,4 L0,8 z" class="fill-green"/>
+              </marker>
+              <marker id="arrow-orange" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,0 L8,4 L0,8 z" class="fill-orange"/>
+              </marker>
+            </defs>
+
+            <!-- Alliance areas (outside the field) -->
+            <rect class="area area--red" x="84" y="78" width="30" height="168"/>
+            <rect class="area area--blue" x="366" y="78" width="30" height="168"/>
+            <g class="nectar nectar--red">
+              <circle cx="94" cy="155" r="4"/><circle cx="104" cy="155" r="4"/><circle cx="99" cy="163" r="4"/>
+              <circle cx="94" cy="171" r="4"/><circle cx="104" cy="171" r="4"/>
+            </g>
+            <g class="nectar nectar--blue">
+              <circle cx="376" cy="155" r="4"/><circle cx="386" cy="155" r="4"/><circle cx="381" cy="163" r="4"/>
+              <circle cx="376" cy="171" r="4"/><circle cx="386" cy="171" r="4"/>
+            </g>
+
+            <!-- Field: 144 in square, 6 x 6 tiles of 42 units -->
+            <rect class="field-surface" x="114" y="36" width="252" height="252"/>
+            <g class="field-grid">
+              <line x1="156" y1="36" x2="156" y2="288"/>
+              <line x1="198" y1="36" x2="198" y2="288"/>
+              <line class="midline" x1="240" y1="36" x2="240" y2="288"/>
+              <line x1="282" y1="36" x2="282" y2="288"/>
+              <line x1="324" y1="36" x2="324" y2="288"/>
+              <line x1="114" y1="78" x2="366" y2="78"/>
+              <line x1="114" y1="120" x2="366" y2="120"/>
+              <line x1="114" y1="162" x2="366" y2="162"/>
+              <line x1="114" y1="204" x2="366" y2="204"/>
+              <line x1="114" y1="246" x2="366" y2="246"/>
+            </g>
+
+            <!-- Alliance walls -->
+            <line class="boundary boundary--red" x1="114" y1="78" x2="114" y2="246"/>
+            <line class="boundary boundary--blue" x1="366" y1="78" x2="366" y2="246"/>
+
+            <!-- Loading zones and gardens (opposite corners) -->
+            <rect class="zone zone--red" x="114" y="80" width="19" height="40"/>
+            <rect class="zone zone--blue" x="347" y="204" width="19" height="40"/>
+            <rect class="garden garden--red" x="114" y="284" width="40" height="4"/>
+            <rect class="garden garden--blue" x="326" y="36" width="40" height="4"/>
+            <g class="pollen">
+              <circle cx="119" cy="280" r="3"/><circle cx="126" cy="280" r="3"/><circle cx="133" cy="280" r="3"/><circle cx="140" cy="280" r="3"/>
+              <circle cx="361" cy="44" r="3"/><circle cx="354" cy="44" r="3"/><circle cx="347" cy="44" r="3"/><circle cx="340" cy="44" r="3"/>
+            </g>
+
+            <!-- Flowers on the perimeter wall, each starting with pollen -->
+            <g class="flower" transform="translate(198,36)"><circle r="7"/><circle class="flower__pollen" r="3.2"/></g>
+            <g class="flower" transform="translate(366,120)"><circle r="7"/><circle class="flower__pollen" r="3.2"/></g>
+            <g class="flower" transform="translate(114,204)"><circle r="7"/><circle class="flower__pollen" r="3.2"/></g>
+            <g class="flower" transform="translate(282,288)"><circle r="7"/><circle class="flower__pollen" r="3.2"/></g>
+
+            <!-- HIVE structure: frame, crossbar, red and blue HIVES with 2 cells each -->
+            <rect class="hive-frame" x="196" y="128" width="88" height="68"/>
+            <rect class="hive-beam" x="196" y="159" width="88" height="6"/>
+            <rect class="cell cell--red" x="199" y="122" width="36" height="27" rx="3"/>
+            <rect class="cell cell--red" x="199" y="169" width="36" height="27" rx="3"/>
+            <rect class="cell cell--blue" x="245" y="129" width="36" height="27" rx="3"/>
+            <rect class="cell cell--blue" x="245" y="176" width="36" height="27" rx="3"/>
+            <g class="nectar nectar--red">
+              <circle cx="208" cy="188" r="3.5"/><circle cx="217" cy="188" r="3.5"/><circle cx="226" cy="188" r="3.5"/>
+            </g>
+            <g class="nectar nectar--blue">
+              <circle cx="254" cy="137" r="3.5"/><circle cx="263" cy="137" r="3.5"/><circle cx="272" cy="137" r="3.5"/>
+            </g>
+
+            <!-- Example routes for a red robot -->
+            <path class="route route--auto" d="M124,146 C146,146 162,152 172,164" marker-end="url(#arrow-magenta)"/>
+            <path class="route route--auto" d="M176,170 Q186,150 199,170" marker-end="url(#arrow-magenta)"/>
+            <path class="route route--cycle" d="M137,106 C156,114 166,128 170,144" marker-start="url(#arrow-green)" marker-end="url(#arrow-green)"/>
+            <path class="route route--endgame" d="M168,186 C156,198 140,204 126,204" marker-end="url(#arrow-orange)"/>
+            <path class="route route--endgame" d="M156,212 C146,236 140,256 136,272" marker-end="url(#arrow-orange)"/>
+
+            <!-- Callouts: top -->
+            <g class="callout callout--pollen">
+              <polyline points="176,14 194,31"/>
+              <circle cx="194" cy="31" r="1.6"/>
+              <rect x="132" y="5" width="44" height="17"/>
+              <text x="154" y="17">Pollen</text>
+            </g>
+            <g class="callout callout--hive">
+              <polyline points="240,22 222,120"/>
+              <circle cx="222" cy="120" r="1.6"/>
+              <rect x="210" y="5" width="60" height="17"/>
+              <text x="240" y="17">HIVE cells</text>
+            </g>
+
+            <!-- Callouts: left -->
+            <g class="callout callout--red">
+              <polyline points="80,99 121,99"/>
+              <circle cx="121" cy="99" r="1.6"/>
+              <rect x="4" y="86" width="76" height="27"/>
+              <text x="42" y="97">Loading zone</text>
+              <text x="42" y="108">(red)</text>
+            </g>
+            <g class="callout callout--red">
+              <polyline points="80,163 88,163"/>
+              <rect x="4" y="150" width="76" height="27"/>
+              <text x="42" y="161">Red alliance</text>
+              <text x="42" y="172">area + nectar</text>
+            </g>
+            <g class="callout callout--flower">
+              <polyline points="80,204 106,204"/>
+              <circle cx="106" cy="204" r="1.6"/>
+              <rect x="22" y="196" width="58" height="17"/>
+              <text x="51" y="208">Flower</text>
+            </g>
+            <g class="callout callout--red">
+              <polyline points="80,282 116,282"/>
+              <circle cx="116" cy="282" r="1.6"/>
+              <rect x="10" y="274" width="70" height="17"/>
+              <text x="45" y="286">Red garden</text>
+            </g>
+
+            <!-- Callouts: right -->
+            <g class="callout callout--blue">
+              <polyline points="400,40 364,42"/>
+              <circle cx="364" cy="42" r="1.6"/>
+              <rect x="400" y="32" width="72" height="17"/>
+              <text x="436" y="44">Blue garden</text>
+            </g>
+            <g class="callout callout--flower">
+              <polyline points="400,120 374,120"/>
+              <circle cx="374" cy="120" r="1.6"/>
+              <rect x="400" y="112" width="58" height="17"/>
+              <text x="429" y="124">Flower</text>
+            </g>
+            <g class="callout callout--blue">
+              <polyline points="400,163 392,163"/>
+              <rect x="400" y="150" width="76" height="27"/>
+              <text x="438" y="161">Blue alliance</text>
+              <text x="438" y="172">area + nectar</text>
+            </g>
+            <g class="callout callout--blue">
+              <polyline points="400,224 359,224"/>
+              <circle cx="359" cy="224" r="1.6"/>
+              <rect x="400" y="211" width="76" height="27"/>
+              <text x="438" y="222">Loading zone</text>
+              <text x="438" y="233">(blue)</text>
+            </g>
+
+            <!-- Callouts: bottom -->
+            <g class="callout callout--nectar">
+              <polyline points="206,298 216,192"/>
+              <circle cx="216" cy="192" r="1.6"/>
+              <rect x="180" y="298" width="48" height="17"/>
+              <text x="204" y="310">Nectar</text>
+            </g>
+            <g class="callout callout--flower">
+              <polyline points="300,306 287,293"/>
+              <circle cx="287" cy="293" r="1.6"/>
+              <rect x="300" y="298" width="50" height="17"/>
+              <text x="325" y="310">Flower</text>
+            </g>
+
+            <text class="wall-label" x="240" y="328" text-anchor="middle">&#9660; Audience side</text>
+            <text class="wall-label wall-label--red" x="117" y="30" text-anchor="start">Red side</text>
+            <text class="wall-label wall-label--blue" x="363" y="30" text-anchor="end">Blue side</text>
+
+            <!-- Click target for placing the robot -->
+            <rect id="field-hit" class="field-hit" x="114" y="36" width="252" height="252"/>
+
+            <!-- Robot marker (positioned by app.js) -->
+            <g id="robot-marker" class="robot is-unset" transform="translate(127,144)">
+              <rect class="robot__body" x="-11" y="-11" width="22" height="22" rx="2"/>
+              <path class="robot__nose" d="M0,-6 L5,2 L-5,2 z"/>
+              <g class="callout callout--robot">
+                <polyline points="0,-12 0,-17"/>
+                <rect x="-21" y="-31" width="42" height="15"/>
+                <text x="0" y="-20">Robot</text>
+              </g>
+            </g>
+          </svg>
+
+          <p id="marker-status" class="field__status">Start position: not marked.</p>
+          <p id="field-help" class="field__help">Click or tap the field to mark where the robot started (robots start touching the wall on their own side). With the diagram focused, arrow keys move the marker (Shift for bigger steps) and Delete clears it.</p>
+
+          <ul class="legend" aria-label="Diagram legend">
+            <li><span class="swatch swatch--auto" aria-hidden="true"></span>Auto: leave &amp; launch</li>
+            <li><span class="swatch swatch--cycle" aria-hidden="true"></span>Cycle: loading zone</li>
+            <li><span class="swatch swatch--endgame" aria-hidden="true"></span>Endgame: flower &amp; garden</li>
+            <li><span class="dot dot--pollen" aria-hidden="true"></span>Pollen</li>
+            <li><span class="dot dot--nectar" aria-hidden="true"></span>Nectar</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- Prompts -->
+      <section class="prompts" aria-label="Evaluation">
+        <fieldset class="scale c-contrib">
+          <legend>Match contribution</legend>
+          <div class="scale__opts">
+            <label class="chip"><input type="radio" name="contribution" value="1"><span>1 &middot; Minimal</span></label>
+            <label class="chip"><input type="radio" name="contribution" value="2"><span>2 &middot; Some</span></label>
+            <label class="chip"><input type="radio" name="contribution" value="3"><span>3 &middot; Solid</span></label>
+            <label class="chip"><input type="radio" name="contribution" value="4"><span>4 &middot; Strong</span></label>
+            <label class="chip"><input type="radio" name="contribution" value="5"><span>5 &middot; Carried</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="scale c-partner">
+          <legend>Alliance potential</legend>
+          <div class="scale__opts">
+            <label class="chip"><input type="radio" name="potential" value="avoid"><span>Avoid</span></label>
+            <label class="chip"><input type="radio" name="potential" value="maybe"><span>Maybe</span></label>
+            <label class="chip"><input type="radio" name="potential" value="good"><span>Good partner</span></label>
+            <label class="chip"><input type="radio" name="potential" value="top"><span>Top pick</span></label>
+          </div>
+        </fieldset>
+
+        <div class="line-field line-field--wide c-strength">
+          <label for="strengths">Strengths</label>
+          <input id="strengths" name="strengths" type="text" maxlength="200">
+        </div>
+        <div class="line-field line-field--wide c-weak">
+          <label for="weaknesses">Weaknesses</label>
+          <input id="weaknesses" name="weaknesses" type="text" maxlength="200">
+        </div>
+        <div class="line-field line-field--wide line-field--stack c-strategy">
+          <label for="strategy">Strategy notes</label>
+          <textarea id="strategy" name="strategy" rows="2"></textarea>
+          <div class="print-mirror print-mirror--short" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- Large writing areas -->
+      <section class="notes" aria-label="Notes">
+        <div class="note-box c-match-notes">
+          <label for="matchNotes" class="section-label">Match notes</label>
+          <textarea id="matchNotes" name="matchNotes" rows="6"></textarea>
+          <div class="print-mirror" aria-hidden="true"></div>
+        </div>
+        <div class="note-box c-alliance-notes">
+          <label for="allianceNotes" class="section-label">Alliance selection notes</label>
+          <textarea id="allianceNotes" name="allianceNotes" rows="6"></textarea>
+          <div class="print-mirror" aria-hidden="true"></div>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <!-- Entries saved on this device -->
+  <dialog class="dialog" id="saved-dialog" aria-labelledby="saved-title">
+    <div class="dialog__head">
+      <h2 id="saved-title" class="dialog__title">Saved on this device</h2>
+      <button type="button" class="btn btn--small" data-close>Close</button>
+    </div>
+    <p class="dialog__hint">Send these to the lead scout: tap <strong>Send all by QR</strong>, then they scan it from the Master list page.</p>
+    <ul class="entry-list" id="saved-list"></ul>
+    <p class="dialog__empty" id="saved-empty">No saved entries yet. Fill in a sheet and tap <strong>Save entry</strong>.</p>
+    <div class="dialog__actions">
+      <button type="button" class="btn btn--primary" id="qr-all-btn">Send all by QR</button>
+      <button type="button" class="btn" id="download-all-btn">Download all (JSON)</button>
+    </div>
+  </dialog>
+
+  <!-- QR transfer -->
+  <dialog class="dialog dialog--qr" id="qr-dialog" aria-labelledby="qr-title">
+    <div class="dialog__head">
+      <h2 id="qr-title" class="dialog__title">Send by QR</h2>
+      <button type="button" class="btn btn--small" data-close>Done</button>
+    </div>
+    <p class="dialog__hint" id="qr-summary"></p>
+    <div class="qr-box" id="qr-box" role="img" aria-label="QR code"></div>
+    <p class="qr-part" id="qr-part" aria-live="polite"></p>
+    <div class="qr-controls" id="qr-controls">
+      <button type="button" class="btn btn--small" id="qr-prev">Previous</button>
+      <button type="button" class="btn btn--small" id="qr-pause">Pause</button>
+      <button type="button" class="btn btn--small" id="qr-next">Next</button>
+    </div>
+    <p class="dialog__hint">Turn the screen brightness up. On the lead scout's phone, open <strong>Master list</strong> and tap <strong>Scan QR codes</strong>. Multi-part codes can be scanned in any order.</p>
+  </dialog>
+
+  <script src="state.js"></script>
+  <script src="transfer.js"></script>
+  <script src="vendor/qrcode.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

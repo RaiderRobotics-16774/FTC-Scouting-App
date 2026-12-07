@@ -1,0 +1,16 @@
+{
+  "name": "ftc-scouting-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BIOBUZZ Match Scouting Sheet: a printable, offline-friendly FTC match scouting form.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "lint": "node -e \"for (const f of ['schema.js','state.js','transfer.js','report.js','app.js','master.js','sw.js','scripts/serve.js']) require('child_process').execFileSync(process.execPath, ['--check', f], {stdio: 'inherit'})\"",
+    "test": "node --test test/*.test.js",
+    "check": "npm run lint && npm test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

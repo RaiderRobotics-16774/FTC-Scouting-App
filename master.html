@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOBUZZ Master List</title>
+  <meta name="description" content="Combine BIOBUZZ scouting entries from every scout by QR code or file, offline.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="master">
+  <header class="app-bar" aria-label="Master list actions">
+    <div class="app-bar__inner">
+      <p class="save-status" id="status" role="status" aria-live="polite">Offline • master list saves on this device.</p>
+      <div class="app-bar__actions">
+        <a class="btn btn--link" href="index.html">Scouting sheet</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="sheet sheet--wide">
+      <div class="sheet__head">
+        <h1 class="sheet__title">BIOBUZZ Master List</h1>
+        <p class="sheet__subtitle" id="totals">0 entries · 0 teams</p>
+      </div>
+
+      <section class="master-actions" aria-label="Add entries">
+        <button type="button" class="btn btn--primary" id="scan-btn">Scan QR codes</button>
+        <label class="btn" for="file-input">Import files</label>
+        <input type="file" id="file-input" accept=".json,application/json" multiple class="visually-hidden">
+        <button type="button" class="btn" id="add-device-btn">Add this phone's entries</button>
+        <button type="button" class="btn" id="csv-btn">Export CSV</button>
+        <button type="button" class="btn btn--danger" id="clear-btn">Clear list</button>
+      </section>
+      <p class="master-help">Each scout opens <strong>Saved</strong> on their sheet and taps <strong>Send all by QR</strong>. Scan their screen here. Scanning the same entries twice won't create duplicates.</p>
+
+      <section class="master-section" aria-labelledby="teams-heading">
+        <h2 id="teams-heading" class="section-label">Teams</h2>
+        <div class="table-wrap">
+          <table class="data-table" id="team-table">
+            <thead>
+              <tr>
+                <th scope="col"><button type="button" data-sort="team">Team</button></th>
+                <th scope="col" class="num"><button type="button" data-sort="entries">Entries</button></th>
+                <th scope="col" class="num"><button type="button" data-sort="avg">Avg contribution</button></th>
+                <th scope="col"><button type="button" data-sort="potential">Partner votes</button></th>
+                <th scope="col" class="num"><button type="button" data-sort="auto:hive-tip">Auto TIP</button></th>
+                <th scope="col" class="num"><button type="button" data-sort="shooting:teleop-tips">Teleop TIPS</button></th>
+                <th scope="col" class="num"><button type="button" data-sort="endgame:owned-flower">Owned flower</button></th>
+                <th scope="col" class="num"><button type="button" data-sort="endgame:park">End PARK</button></th>
+                <th scope="col" class="num"><button type="button" data-sort="defense:played">Defense</button></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="table-empty" id="teams-empty">No entries yet. Scan a scout's QR code or import files to start.</p>
+      </section>
+
+      <section class="master-section" aria-labelledby="entries-heading">
+        <h2 id="entries-heading" class="section-label">All entries</h2>
+        <div class="table-wrap">
+          <table class="data-table" id="entry-table">
+            <thead>
+              <tr>
+                <th scope="col">Match</th>
+                <th scope="col">Team</th>
+                <th scope="col">Alliance</th>
+                <th scope="col" class="num">Contrib.</th>
+                <th scope="col">Potential</th>
+                <th scope="col">Scouts</th>
+                <th scope="col"><span class="visually-hidden">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Camera scanner -->
+  <dialog class="dialog dialog--scan" id="scan-dialog" aria-labelledby="scan-title">
+    <div class="dialog__head">
+      <h2 id="scan-title" class="dialog__title">Scan QR codes</h2>
+      <button type="button" class="btn btn--small" data-close>Done</button>
+    </div>
+    <div class="scanner">
+      <video id="scan-video" playsinline muted></video>
+      <div class="scanner__frame" aria-hidden="true"></div>
+    </div>
+    <p class="scan-status" id="scan-status" role="status" aria-live="polite">Starting camera…</p>
+    <ul class="scan-log" id="scan-log" aria-label="Transfers received"></ul>
+  </dialog>
+
+  <!-- Entry details -->
+  <dialog class="dialog" id="detail-dialog" aria-labelledby="detail-title">
+    <div class="dialog__head">
+      <h2 id="detail-title" class="dialog__title">Entry</h2>
+      <button type="button" class="btn btn--small" data-close>Close</button>
+    </div>
+    <dl class="detail" id="detail-body"></dl>
+  </dialog>
+
+  <script src="schema.js"></script>
+  <script src="state.js"></script>
+  <script src="transfer.js"></script>
+  <script src="report.js"></script>
+  <script src="vendor/jsQR.js"></script>
+  <script src="master.js"></script>
+</body>
+</html>

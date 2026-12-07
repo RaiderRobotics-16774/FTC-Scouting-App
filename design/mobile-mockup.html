@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=608">
+<title>Mockup: BIOBUZZ Match Scouting (mobile)</title>
+<!--
+  Static design mockup, not the working app. Rendered at 608 x 1080 CSS px
+  (9:16) and exported at 2x (1216 x 2160) to biobuzz-mobile-mockup.png.
+-->
+<style>
+  :root {
+    --ink: #141414;
+    --ink-2: #3d3d3d;
+    --muted: #6a6a6a;
+    --rule: #dcdcdc;
+    --line: #9b9b9b;
+    --red: #c62828;
+    --red-tint: #fdecec;
+    --blue: #1c56c9;
+    --blue-tint: #eaf0fc;
+    --ok: #1f7a43;
+    --font: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; }
+  body { font: 14px/1.35 var(--font); color: var(--ink); }
+
+  .screen {
+    position: relative;
+    width: 608px;
+    height: 1080px;
+    overflow: hidden;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Top bar */
+  .topbar { padding: 12px 16px 9px; border-bottom: 1px solid var(--rule); }
+  .topbar__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .title { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+  .print-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 13px; font-weight: 600; color: var(--ink-2);
+    border: 1px solid var(--rule); border-radius: 4px; padding: 4px 8px;
+  }
+  .print-link svg { width: 14px; height: 14px; }
+  .status-row { margin-top: 5px; font-size: 12.5px; color: var(--muted); }
+  .offline { display: inline-flex; align-items: center; gap: 6px; }
+  .offline__dot { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--ink-2); }
+  .saved { display: inline-flex; align-items: center; gap: 4px; color: var(--ok); font-weight: 600; }
+  .saved svg { width: 14px; height: 14px; }
+
+  /* Scroll content */
+  .content { flex: 1; padding: 10px 16px 0; display: flex; flex-direction: column; gap: 8px; }
+
+  .card { border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px 11px; }
+  .h { margin: 0 0 7px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+  .field label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); margin-bottom: 3px; }
+  .input {
+    height: 36px; border: 1px solid var(--line); border-radius: 4px;
+    padding: 0 10px; display: flex; align-items: center; font-size: 15px;
+  }
+  .alliance { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .alliance__btn {
+    height: 36px; border-radius: 4px; border: 1.5px solid; display: flex; align-items: center;
+    justify-content: center; gap: 6px; font-size: 15px; font-weight: 700;
+  }
+  .alliance__btn--red { border-color: var(--red); background: var(--red); color: #fff; }
+  .alliance__btn--blue { border-color: var(--blue); color: var(--blue); background: #fff; }
+  .alliance__btn svg { width: 15px; height: 15px; }
+
+  /* Checklist sections */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+  .section { border-top: 1.5px solid var(--ink); padding-top: 6px; }
+  .section .h { margin-bottom: 4px; }
+  .checks { display: grid; gap: 1px; }
+  .checks--2col { grid-template-columns: 1fr 1fr; column-gap: 12px; }
+  .check { display: flex; align-items: center; gap: 8px; min-height: 24px; font-size: 14px; }
+  .box {
+    flex: none; width: 18px; height: 18px; border: 1.5px solid var(--ink); border-radius: 2px;
+    display: grid; place-items: center; background: #fff;
+  }
+  .box--on { background: var(--ink); }
+  .box--on svg { width: 12px; height: 12px; }
+
+  /* Ratings */
+  .rating .h { margin-bottom: 5px; }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+  .seg span {
+    flex: 1; height: 34px; display: flex; align-items: center; justify-content: center; gap: 4px;
+    font-size: 13.5px; font-weight: 600; border-left: 1px solid var(--line);
+  }
+  .seg span:first-child { border-left: 0; }
+  .seg .on { background: var(--ink); color: #fff; }
+  .seg .on svg { width: 12px; height: 12px; }
+  .seg-hint { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* Notes */
+  .note label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+  .textarea {
+    border: 1px solid var(--line); border-radius: 4px; padding: 6px 9px;
+    font-size: 14px; line-height: 1.35; color: var(--ink);
+  }
+  .textarea--2 { height: 44px; }
+  .placeholder { color: #8a8a8a; }
+
+  .observe { display: grid; gap: 8px; }
+  .observe .textarea { height: 60px; border: 1.5px solid var(--ink); border-radius: 5px; }
+
+  /* Bottom action bar */
+  .actions {
+    display: grid; grid-template-columns: 1fr 2fr; gap: 10px;
+    padding: 10px 16px 14px; border-top: 1px solid var(--rule); background: #fff;
+  }
+  .btn {
+    height: 50px; border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    gap: 7px; font-size: 16px; font-weight: 700;
+  }
+  .btn--secondary { border: 1.5px solid var(--ink); color: var(--ink); }
+  .btn--primary { background: var(--ink); color: #fff; }
+  .btn svg { width: 18px; height: 18px; }
+
+  /* ---------- Color theme ----------
+     Honey-yellow BIOBUZZ bar, one accent per section. Accents are dark
+     enough for text on white (WCAG AA); selections also keep a check mark. */
+  :root {
+    --honey: #ffc82c;
+    --honey-tint: #fff8e1;
+    --honey-dark: #8a5a00;
+    --c: var(--ink);
+    --tint: #f4f4f4;
+  }
+  .c-auto     { --c: #b0157f; --tint: #fcecf7; }
+  .c-teleop   { --c: #15803d; --tint: #e9f7ee; }
+  .c-defense  { --c: #6d28d9; --tint: #f1ebfd; }
+  .c-intake   { --c: #0f766e; --tint: #e6f5f3; }
+  .c-shooting { --c: #c2410c; --tint: #fdeee6; }
+  .c-contrib  { --c: #1d4ed8; --tint: #e9effd; }
+  .c-partner  { --c: #a15c00; --tint: #fff4dc; }
+  .c-strength { --c: #15803d; --tint: #f3faf5; }
+  .c-weak     { --c: #c62828; --tint: #fdf3f3; }
+  .c-strategy { --c: #6d28d9; --tint: #f7f3fe; }
+
+  .topbar { background: var(--honey); border-bottom: 2px solid var(--ink); }
+  .status-row { color: #2b2b2b; }
+  .offline__dot { border-color: #2b2b2b; background: #fff; }
+  .saved { color: #0f4d27; }
+  .print-link { background: #fff; border-color: var(--ink); color: var(--ink); }
+
+  .card { background: var(--honey-tint); border: 1.5px solid #e0a800; }
+  .card .h { color: var(--honey-dark); }
+  .input { background: #fff; }
+
+  .section { border-top: 4px solid var(--c); padding-top: 5px; }
+  .section .h { color: var(--c); }
+  .section .h::before {
+    content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px;
+    background: var(--c); border-radius: 2px; vertical-align: 1px;
+  }
+  .section .box { border-color: var(--c); background: var(--tint); }
+  .section .box--on { background: var(--c); }
+
+  .seg { border-color: var(--c); background: var(--tint); }
+  .seg span { border-left-color: var(--c); color: var(--c); }
+  .seg .on { background: var(--c); color: #fff; }
+
+  .note label { color: var(--c); }
+  .note .textarea { border-color: var(--c); background: var(--tint); }
+
+  .observe .note:first-child { --c: #b45309; --tint: #fffbeb; }
+  .observe .note:last-child { --c: #1d4ed8; --tint: #f3f6fe; }
+  .observe .textarea { border-width: 2px; }
+  .observe .placeholder { color: #6f6f6f; }
+
+  .actions { background: var(--honey-tint); border-top: 2px solid var(--ink); }
+  .btn--secondary { background: #fff; }
+  .btn--primary { background: #15803d; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tick" viewBox="0 0 12 12"><path d="M2 6.4 4.8 9 10 3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="screen" role="img" aria-label="BIOBUZZ Match Scouting mobile app mockup">
+
+  <header class="topbar">
+    <div class="topbar__row">
+      <h1 class="title">BIOBUZZ Match Scouting</h1>
+      <span class="print-link">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 6V1.5h8V6"/><rect x="1.5" y="6" width="13" height="5.5" rx="1"/><path d="M4 9.5h8v5H4z" fill="#fff"/></svg>
+        Printable sheet
+      </span>
+    </div>
+    <div class="topbar__row status-row">
+      <span class="offline"><span class="offline__dot" aria-hidden="true"></span>Offline &bull; Saved on this device</span>
+      <span class="saved">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.5"/><path d="M5 8.2 7 10.2 11 6"/></svg>
+        Saved 10:42 AM
+      </span>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <section class="card">
+      <h2 class="h">Match details</h2>
+      <div class="fields">
+        <div class="field"><label>Match #</label><div class="input">Q14</div></div>
+        <div class="field"><label>Team #</label><div class="input">16774</div></div>
+        <div class="field"><label>Scout name</label><div class="input">Jordan M.</div></div>
+        <div class="field">
+          <label>Alliance</label>
+          <div class="alliance">
+            <span class="alliance__btn alliance__btn--red"><svg><use href="#tick"/></svg>Red</span>
+            <span class="alliance__btn alliance__btn--blue">Blue</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid2">
+      <section class="section c-auto">
+        <h2 class="h">Autonomous</h2>
+        <div class="checks">
+          <span class="check"><span class="box box--on"><svg><use href="#tick"/></svg></span>Left the wall</span>
+          <span class="check"><span class="box box--on"><svg><use href="#tick"/></svg></span>Launched pre-loads</span>
+          <span class="check"><span class="box"></span>Caused a hive tip</span>
+          <span class="check"><span class="box box--on"><svg><use href="#tick"/></svg></span>Parked</span>
+        </div>
+      </section>
+      <section class="section c-teleop">
+        <h2 class="h">Teleoperated</h2>
+        <div class="checks">
+          <span class="check"><span class="box box--on"><svg><use href="#tick"/></svg></span>Steady scoring cycles</span>
+          <span class="check"><span class="box box--on"><svg><use href="#tick"/></svg></span>Drove hive tips</span>
+          <span class="check"><span class="box"></span>Placed nectar in flower</span>
+          <span class="check"><span class="box"></span>Parked at the end</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="grid2">
+      <section class="section c-defense">
+        <h2 class="h">Defense &amp; Blocking</h2>
+        <div class="checks">
+          <span class="check"><span class="box"></span>Played defense</span>
+          <span class="check"><span class="box"></span>Blocked opponents</span>
+          <span class="check"><span class="box box--on"><svg><use href="#tick"/></svg></span>Handled being blocked</span>
+        </div>
+      </section>
+      <section class="section c-intake">
+        <h2 class="h">Intake</h2>
+        <div class="checks">
+          <span class="check"><span class="box box--on"><svg><use href="#tick"/></svg></span>Pollen off the floor</span>
+          <span class="check"><span class="box"></span>Pollen from flowers</span>
+          <span class="check"><span class="box box--on"><svg><use href="#tick"/></svg></span>Nectar from loading zone</span>
+        </div>
+      </section>
+    </div>
+
+    <section class="section c-shooting">
+      <h2 class="h">Shooting</h2>
+      <div class="checks checks--2col">
+        <span class="check"><span class="box box--on"><svg><use href="#tick"/></svg></span>Accurate launches</span>
+        <span class="check"><span class="box"></span>Scores from long range</span>
+        <span class="check"><span class="box box--on"><svg><use href="#tick"/></svg></span>Quick to line up</span>
+        <span class="check"><span class="box"></span>Misses often</span>
+      </div>
+    </section>
+
+    <div class="grid2">
+      <section class="section rating c-contrib">
+        <h2 class="h">Match contribution</h2>
+        <div class="seg">
+          <span>1</span><span>2</span><span>3</span><span class="on"><svg><use href="#tick"/></svg>4</span><span>5</span>
+        </div>
+        <div class="seg-hint"><span>Minimal</span><span>Carried</span></div>
+      </section>
+      <section class="section rating c-partner">
+        <h2 class="h">Alliance partner potential</h2>
+        <div class="seg">
+          <span>Avoid</span><span>Maybe</span><span class="on"><svg><use href="#tick"/></svg>Good</span><span>Top</span>
+        </div>
+        <div class="seg-hint"><span>Poor fit</span><span>First pick</span></div>
+      </section>
+    </div>
+
+    <div class="grid2">
+      <div class="note c-strength">
+        <label>Strengths</label>
+        <div class="textarea textarea--2">Fast cycles, reliable auto</div>
+      </div>
+      <div class="note c-weak">
+        <label>Weaknesses</label>
+        <div class="textarea textarea--2">Slow on long-range shots</div>
+      </div>
+    </div>
+
+    <div class="note c-strategy">
+      <label>Strategy notes</label>
+      <div class="textarea textarea--2">Pair with a strong flower robot and let them own the endgame.</div>
+    </div>
+
+    <div class="observe">
+      <div class="note">
+        <label>Match observations</label>
+        <div class="textarea"><span class="placeholder">What did this robot do well or struggle with?</span></div>
+      </div>
+      <div class="note">
+        <label>Driver &amp; robot observations</label>
+        <div class="textarea"><span class="placeholder">Breakdowns, penalties, driver skill, communication…</span></div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="actions">
+    <span class="btn btn--secondary">
+      <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 3.5v11M3.5 9h11"/></svg>
+      New entry
+    </span>
+    <span class="btn btn--primary">Save scouting entry</span>
+  </footer>
+</div>
+</body>
+</html>
