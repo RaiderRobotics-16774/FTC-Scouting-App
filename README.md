@@ -1,5 +1,7 @@
 # BIOBUZZ Match Scouting Sheet
 
+**[Open the app](https://raiderrobotics-16774.github.io/FTC-Scouting-App/)** · [Master list](https://raiderrobotics-16774.github.io/FTC-Scouting-App/master.html)
+
 A printable, offline match scouting app for FTC events, built by Raider Robotics 16774.
 
 One sheet = one robot in one match. Scouts fill in the match, team, and alliance, tick off what the robot did, mark its start position on the field diagram, rate it, and write notes. Each scout's phone keeps its saved entries. At the end, the lead scout collects everyone's entries into a **master list** by scanning QR codes, with no internet needed.
