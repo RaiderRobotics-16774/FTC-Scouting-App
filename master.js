@@ -155,6 +155,8 @@
       teams + (teams === 1 ? " team" : " teams");
     $("csv-btn").disabled = master.length === 0;
     $("clear-btn").disabled = master.length === 0;
+    // Partner compatibility and FTCScout rankings (partner.js, rankings.js) follow the list.
+    document.dispatchEvent(new CustomEvent("master-change", { detail: { entries: master.slice() } }));
   }
 
   function button(label, onClick, extraClass) {

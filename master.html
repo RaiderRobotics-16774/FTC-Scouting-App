@@ -66,6 +66,68 @@
         <p class="table-empty" id="teams-empty">No entries yet. Scan a scout's QR code or import files to start.</p>
       </section>
 
+      <section class="master-section" aria-labelledby="compat-heading">
+        <h2 id="compat-heading" class="section-label">Partner compatibility <span class="section-tag">your scouting</span></h2>
+        <p class="master-help">How well each team's scouting entries match <strong>your partner profile</strong>. This is your own preference score, not an official ranking.</p>
+        <div class="panel-row">
+          <button type="button" class="btn" id="profile-btn">Edit partner profile</button>
+          <p class="panel-note" id="profile-summary"></p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="compat-table">
+            <thead>
+              <tr>
+                <th scope="col" class="num">#</th>
+                <th scope="col">Team</th>
+                <th scope="col" class="num">Score</th>
+                <th scope="col">Data</th>
+                <th scope="col" class="num">Entries</th>
+                <th scope="col" class="num" title="Official event rank from FTCScout, if an event is loaded below">FTCScout rank</th>
+                <th scope="col"><span class="visually-hidden">Details</span></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="table-empty" id="compat-empty"></p>
+        <p class="master-help compat-legend">Score 0-100 = weighted average of the criteria in your profile that have data. <strong>Partial</strong> means some criteria had no scouting data and were left out (the % is how much of your profile's weight was covered). <strong>Few entries</strong> means fewer than 3 scouted matches. Tap <strong>Why?</strong> for the breakdown.</p>
+      </section>
+
+      <section class="master-section" aria-labelledby="ftcs-heading">
+        <h2 id="ftcs-heading" class="section-label">Event rankings <span class="section-tag">from FTCScout</span></h2>
+        <p class="master-help">Official qualification rankings for one event, from <a href="https://ftcscout.org" target="_blank" rel="noopener">FTCScout.org</a>. Needs internet; the last loaded copy is kept on this device for offline use.</p>
+        <form class="ftcs-form" id="ftcs-form" novalidate>
+          <label class="ftcs-field">Season
+            <input type="number" id="ftcs-season" inputmode="numeric" min="2019" max="2100" step="1" required>
+          </label>
+          <label class="ftcs-field">Event code
+            <input type="text" id="ftcs-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. USCAFFFAQ" maxlength="20" required>
+          </label>
+          <button type="submit" class="btn btn--primary" id="ftcs-load">Load rankings</button>
+        </form>
+        <p class="master-help">The event code is in the event's FTCScout or FTC Events web address, e.g. ftcscout.org/events/2026/<strong>USCAFFFAQ</strong>. BIOBUZZ is season 2026.</p>
+        <p class="ftcs-status" id="ftcs-status" role="status" aria-live="polite"></p>
+        <div id="ftcs-meta" class="ftcs-meta" hidden></div>
+        <div class="table-wrap" id="ftcs-table-wrap" hidden>
+          <table class="data-table" id="ftcs-table">
+            <thead>
+              <tr>
+                <th scope="col" class="num">Rank</th>
+                <th scope="col">Team</th>
+                <th scope="col" class="num">W-L-T</th>
+                <th scope="col" class="num" title="Ranking points">RP</th>
+                <th scope="col" class="num" title="Tiebreaker 1">TB1</th>
+                <th scope="col" class="num" title="Tiebreaker 2">TB2</th>
+                <th scope="col" class="num" title="Qualification matches played">Played</th>
+                <th scope="col" class="num" title="Offensive power rating, not counting penalty points">npOPR</th>
+                <th scope="col" class="num" title="Entries for this team in your master list">Scouted</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
       <section class="master-section" aria-labelledby="entries-heading">
         <h2 id="entries-heading" class="section-label">All entries</h2>
         <div class="table-wrap">
@@ -111,11 +173,40 @@
     <dl class="detail" id="detail-body"></dl>
   </dialog>
 
+  <!-- Partner profile editor -->
+  <dialog class="dialog dialog--profile" id="profile-dialog" aria-labelledby="profile-title">
+    <form method="dialog" id="profile-form">
+      <div class="dialog__head">
+        <h2 id="profile-title" class="dialog__title">Partner profile</h2>
+        <button type="button" class="btn btn--small" data-close>Cancel</button>
+      </div>
+      <p class="dialog__hint">Set how much each thing matters in a partner: <strong>0</strong> ignores it, <strong>5</strong> matters most. For checklist items choose <strong>Want</strong> (seen more is better) or <strong>Avoid</strong> (seen less is better). Saved on this device.</p>
+      <div class="profile-groups" id="profile-groups"></div>
+      <div class="dialog__actions">
+        <button type="submit" class="btn btn--primary" value="save">Save profile</button>
+        <button type="button" class="btn" id="profile-reset">Reset to defaults</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Compatibility breakdown -->
+  <dialog class="dialog" id="why-dialog" aria-labelledby="why-title">
+    <div class="dialog__head">
+      <h2 id="why-title" class="dialog__title">Score breakdown</h2>
+      <button type="button" class="btn btn--small" data-close>Close</button>
+    </div>
+    <div id="why-body"></div>
+  </dialog>
+
   <script src="schema.js"></script>
   <script src="state.js"></script>
   <script src="transfer.js"></script>
   <script src="report.js"></script>
+  <script src="compat.js"></script>
+  <script src="ftcscout.js"></script>
   <script src="vendor/jsQR.js"></script>
+  <script src="partner.js"></script>
+  <script src="rankings.js"></script>
   <script src="master.js"></script>
   <script src="pwa.js"></script>
 </body>

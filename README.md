@@ -26,9 +26,23 @@ Open the app once after installing, and visit the master list too, so everything
 
 The master list's Teams table shows, per team: number of entries, average contribution, partner-potential votes, and how often key actions were seen. Click a column header to sort.
 
+### Partner compatibility (your preferences)
+
+On the master list, **Edit partner profile** lets you say what you want in an alliance partner. Every checklist box, the average contribution rating, and the scouts' partner votes can each get a weight from 0 (ignore) to 5 (matters most). Checklist boxes can be set to **Want** (seen more is better) or **Avoid** (seen less is better, the default for "Drops pieces", "Slow to line up", "Drew fouls / card", and "No auto").
+
+Each team's score (0-100) is the weighted average of the criteria that have scouting data. Criteria with no data are left out, and the team is marked **Partial** with the share of your profile's weight that was covered. **Few entries** means fewer than 3 scouted matches. **Why?** shows each criterion's weight, what scouts saw, and how many points it added. The profile is saved on this device, like the master list.
+
+### Event rankings (from FTCScout)
+
+Enter the season (BIOBUZZ is 2026) and an event code, then tap **Load rankings** to get that event's official qualification rankings (rank, W-L-T, RP, tiebreakers, matches played, npOPR) from [FTCScout](https://ftcscout.org). This needs internet. The last loaded event is saved on this device and shown when offline.
+
+- **Where the data comes from:** FTCScout's public REST API (<https://ftcscout.org/api/rest>): `GET /rest/v1/events/{season}/{code}` and `GET /rest/v1/events/{season}/{code}/teams`. It needs no account or API key, so there is nothing secret to configure.
+- **How fresh it is:** not live. FTCScout copies results from *FIRST* and doesn't publish how often, and its responses can be cached for up to 60 seconds. The app shows when it fetched the data and when FTCScout last changed that event, and flags copies older than 15 minutes as possibly out of date.
+- Rankings and compatibility are kept apart: the compatibility table shows the FTCScout rank only as a reference column; it never affects the score. Teams at the loaded event with no scouting entries are listed there as "No scouting data".
+
 ### Good to know
 
-- **Saving is per device.** Nothing is uploaded anywhere. Entries move between phones only by QR code or file.
+- **Saving is per device.** Nothing is uploaded anywhere. Entries move between phones only by QR code or file. The only network request the app makes is reading public rankings from FTCScout when you tap **Load rankings**; no scouting data is sent.
 - **The camera needs https.** Scanning works from GitHub Pages or `localhost`, not from a double-clicked `index.html`. Everything else works from a plain file too.
 - **If an entry is edited after it was sent,** save it and send again. The master list keeps the newer version.
 - **Print** still produces one letter-size portrait page without the toolbar.
@@ -45,6 +59,8 @@ Plain HTML, CSS, and JavaScript with no build step. Node 18+ is only needed for 
 | `state.js` | Storage formats, saved-entry list, merging, marker math |
 | `transfer.js` | QR transfer format: compress, split into parts, reassemble |
 | `report.js` | Team summary and CSV |
+| `compat.js`, `partner.js` | Partner profile and compatibility scores (logic, master list UI) |
+| `ftcscout.js`, `rankings.js` | FTCScout event rankings: API client and offline copy (logic, master list UI) |
 | `sw.js` | Service worker for offline use (bump `CACHE_VERSION` when the file list changes) |
 | `manifest.webmanifest`, `pwa.js` | Installable app: name, icons, theme color, Install app button |
 | `icons/` | App icons: `robot.svg` (vector mascot traced from `robot-source.png`) and the PNG sizes made from it |
