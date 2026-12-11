@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "BIOBUZZ Match Scouting",
-  "short_name": "BIOBUZZ",
+  "name": "Raider Radar",
+  "short_name": "Raider Radar",
   "description": "Offline match scouting for the FTC 2026-2027 game BIOBUZZ, with QR transfer to a master list.",
   "lang": "en",
   "start_url": "./index.html",

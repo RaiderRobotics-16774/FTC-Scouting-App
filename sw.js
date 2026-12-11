@@ -6,7 +6,7 @@
    Bump CACHE_VERSION when the file list changes. */
 "use strict";
 
-var CACHE_VERSION = "biobuzz-v4";
+var CACHE_VERSION = "biobuzz-v5";
 var NETWORK_TIMEOUT_MS = 3500;
 
 var ASSETS = [

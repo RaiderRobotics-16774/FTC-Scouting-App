@@ -40,7 +40,7 @@
         button.hidden = true;
       });
     } else if (isIOS) {
-      window.alert("To install BIOBUZZ Scouting:\n\n1. Tap the Share button in Safari.\n2. Tap \"Add to Home Screen\".\n3. Tap Add.");
+      window.alert("To install Raider Radar:\n\n1. Tap the Share button in Safari.\n2. Tap \"Add to Home Screen\".\n3. Tap Add.");
     }
   });
 })();

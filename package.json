@@ -2,7 +2,7 @@
   "name": "ftc-scouting-app",
   "version": "1.0.0",
   "private": true,
-  "description": "BIOBUZZ Match Scouting Sheet: a printable, offline-friendly FTC match scouting form.",
+  "description": "Raider Radar: a printable, offline-friendly FTC BIOBUZZ match scouting app.",
   "license": "UNLICENSED",
   "scripts": {
     "start": "node scripts/serve.js",

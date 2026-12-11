@@ -1,4 +1,4 @@
-/* BIOBUZZ Match Scouting Sheet: form state, draft autosave, saved entries,
+/* Raider Radar (BIOBUZZ match scouting): form state, draft autosave, saved entries,
    field diagram interaction, QR transfer, print, and JSON download. */
 (function () {
   "use strict";

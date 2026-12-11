@@ -50,5 +50,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, "127.0.0.1", () => {
-  console.log(`BIOBUZZ scouting sheet running at http://localhost:${PORT}/`);
+  console.log(`Raider Radar running at http://localhost:${PORT}/`);
 });

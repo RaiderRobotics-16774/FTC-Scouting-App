@@ -1,4 +1,4 @@
-/* BIOBUZZ Master List: combines entries from every scout (QR scan or file
+/* Raider Radar Master List: combines entries from every scout (QR scan or file
    import), shows a per-team summary, and exports CSV. All offline. */
 (function () {
   "use strict";
@@ -300,7 +300,7 @@
   function handleCode(text) {
     var res = assembler.add(text);
     if (res.status === "invalid") {
-      if (Date.now() - lastInvalidAt > 3000) setScanStatus("That QR code isn't from the BIOBUZZ sheet.");
+      if (Date.now() - lastInvalidAt > 3000) setScanStatus("That QR code isn't from Raider Radar.");
       lastInvalidAt = Date.now();
       return;
     }
