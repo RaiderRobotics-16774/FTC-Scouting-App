@@ -193,6 +193,16 @@
     renderSnapshot();
   });
 
+  // "End competition" on the master list: forget the event's rankings.
+  document.addEventListener("competition-end", function () {
+    cache = { season: cache.season, code: "", snapshot: null };
+    writeCache();
+    codeInput.value = "";
+    setStatus("Enter an event code and tap Load rankings.", "");
+    renderSnapshot();
+    announce();
+  });
+
   window.addEventListener("online", function () {
     if (cache.snapshot && F.freshness(cache.snapshot) === "stale") setStatus("Back online. Tap Load rankings to refresh.", "");
   });

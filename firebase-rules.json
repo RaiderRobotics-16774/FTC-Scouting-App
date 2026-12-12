@@ -1,0 +1,26 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".read": "auth != null",
+        ".validate": "$room.matches(/^[a-z2-9]{12}$/)",
+        "owner": {
+          ".write": "auth != null && !data.exists() && newData.val() === auth.uid"
+        },
+        "entries": {
+          ".write": "auth != null && root.child('rooms').child($room).child('owner').val() === auth.uid",
+          "$id": {
+            ".validate": "$id.matches(/^[A-Za-z0-9_-]{1,40}$/) && newData.hasChildren(['s', 'j']) && newData.child('s').isString() && newData.child('j').isString() && newData.child('j').val().length < 20000"
+          }
+        },
+        "updatedAt": {
+          ".write": "auth != null && root.child('rooms').child($room).child('owner').val() === auth.uid",
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

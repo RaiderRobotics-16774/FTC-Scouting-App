@@ -679,6 +679,49 @@ label.btn:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
 .table-empty { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
 .table-empty[hidden] { display: none; }
 
+/* Live list */
+.live {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border: 1.5px solid var(--rule);
+  border-radius: 6px;
+}
+.live__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.live__dot { width: 11px; height: 11px; border-radius: 50%; background: #bbb; flex: none; }
+.live__dot.is-ok { background: var(--go, var(--green)); }
+.live__dot.is-busy { background: var(--honey-edge, #e0a800); }
+.live__dot.is-warn { background: var(--orange); }
+.live__dot.is-error { background: var(--red); }
+.live__status { margin: 6px 0; font-size: 13.5px; font-weight: 600; }
+.live__status.is-ok { color: var(--go, var(--green)); }
+.live__status.is-warn { color: #9a4a00; }
+.live__status.is-error { color: var(--red); }
+.live__panel[hidden] { display: none; }
+.live__code { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: .04em; }
+.live__offline { margin: 8px 0 0; }
+
+/* Sharing to scouts and ending a competition */
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  background: var(--honey-tint, #fff8e1);
+  border: 1.5px solid var(--honey-edge, #e0a800);
+  border-radius: 6px;
+}
+.notice[hidden] { display: none; }
+.notice__text { margin: 0; flex: 1 1 260px; font-size: 13.5px; font-weight: 600; }
+.notice__actions { display: flex; gap: 6px; }
+
+.share-choice { margin: 0 0 10px; padding: 0; border: 0; display: grid; gap: 6px; text-align: left; font-size: 14px; }
+.share-choice label { display: flex; align-items: flex-start; gap: 8px; }
+.share-choice input { margin-top: 3px; }
+.end-legend { margin-bottom: 4px; padding: 0; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+.end-name { margin: 0 0 12px; }
+
 /* Partner compatibility and FTCScout rankings */
 .section-tag {
   display: inline-block;

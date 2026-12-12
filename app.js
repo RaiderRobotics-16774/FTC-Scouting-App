@@ -378,6 +378,7 @@
     });
     savedEmpty.hidden = entries.length > 0;
     $("qr-all-btn").disabled = entries.length === 0;
+    $("delete-all-btn").disabled = entries.length === 0;
     $("download-all-btn").disabled = entries.length === 0;
     $("saved-title").textContent = "Saved on this device (" + entries.length + ")";
   }
@@ -408,6 +409,23 @@
     renderSavedCount();
     renderSavedList();
   }
+
+  // After a competition: clear every saved sheet on this phone at once.
+  $("delete-all-btn").addEventListener("click", function () {
+    if (!entries.length) return;
+    if (!window.confirm("Delete all " + entries.length + " saved entries from this phone?\n\nOnly do this after the lead scout has scanned them (their master list keeps its copy).")) return;
+    var previous = entries;
+    entries = [];
+    if (!persistEntries()) {
+      entries = previous;
+      return;
+    }
+    currentId = null;
+    saveDraftNow();
+    renderSavedCount();
+    renderSavedList();
+    setStatus("Deleted all saved entries from this phone.");
+  });
 
   $("saved-btn").addEventListener("click", function () {
     renderSavedList();

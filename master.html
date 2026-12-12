@@ -33,15 +33,62 @@
         <p class="sheet__subtitle" id="totals">0 entries · 0 teams</p>
       </div>
 
+      <div class="notice" id="end-reminder" role="region" aria-label="Competition reminder" hidden>
+        <p class="notice__text" id="end-reminder-text"></p>
+        <div class="notice__actions">
+          <button type="button" class="btn btn--small btn--primary" id="reminder-end">End competition…</button>
+          <button type="button" class="btn btn--small" id="reminder-keep">Keep using it</button>
+        </div>
+      </div>
+
       <section class="master-actions" aria-label="Add entries">
         <button type="button" class="btn btn--primary" id="scan-btn">Scan QR codes</button>
         <label class="btn" for="file-input">Import files</label>
         <input type="file" id="file-input" accept=".json,application/json" multiple class="visually-hidden">
         <button type="button" class="btn" id="add-device-btn">Add this phone's entries</button>
         <button type="button" class="btn" id="csv-btn">Export CSV</button>
-        <button type="button" class="btn btn--danger" id="clear-btn">Clear list</button>
+        <button type="button" class="btn btn--danger" id="end-btn">End competition</button>
       </section>
       <p class="master-help">Each scout opens <strong>Saved</strong> on their sheet and taps <strong>Send all by QR</strong>. Scan their screen here. Scanning the same entries twice won't create duplicates.</p>
+
+      <section class="live" id="live" aria-labelledby="live-heading">
+        <div class="live__head">
+          <h2 id="live-heading" class="section-label">Live list <span class="section-tag">online</span></h2>
+          <span class="live__dot" id="live-dot" aria-hidden="true"></span>
+        </div>
+        <p class="live__status" id="live-status" role="status" aria-live="polite"></p>
+
+        <div class="live__panel" id="live-off" hidden>
+          <p class="master-help">Keep every scout's master list updated automatically while there's internet. The lead scout's phone starts it; scouts join once with the code.</p>
+          <div class="panel-row">
+            <button type="button" class="btn btn--primary" id="live-start">Start live list (lead phone)</button>
+          </div>
+          <form class="ftcs-form" id="live-join-form" novalidate>
+            <label class="ftcs-field">Live list code
+              <input type="text" id="live-code" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="abcd-efgh-jkmn" maxlength="16">
+            </label>
+            <button type="submit" class="btn" id="live-join">Join</button>
+          </form>
+          <p class="master-help">Or scan the lead's join code with <strong>Scan QR codes</strong>.</p>
+        </div>
+
+        <div class="live__panel" id="live-lead" hidden>
+          <p class="master-help">This phone uploads the master list automatically. Code for scouts: <strong class="live__code" id="live-lead-code"></strong></p>
+          <div class="panel-row">
+            <button type="button" class="btn" id="live-show-join">Show join code</button>
+            <button type="button" class="btn btn--danger" id="live-stop">Stop live list</button>
+          </div>
+        </div>
+
+        <div class="live__panel" id="live-scout" hidden>
+          <p class="master-help">This phone follows the lead's live list <strong class="live__code" id="live-scout-code"></strong>. New and changed entries show up here automatically.</p>
+          <div class="panel-row">
+            <button type="button" class="btn" id="live-leave">Leave live list</button>
+          </div>
+        </div>
+
+        <p class="master-help live__offline">No internet? Scouts' entries still come in by QR as usual, and the lead can <button type="button" class="btn btn--small" id="share-btn">Share by QR</button> instead.</p>
+      </section>
 
       <section class="master-section" aria-labelledby="teams-heading">
         <h2 id="teams-heading" class="section-label">Teams</h2>
@@ -147,6 +194,13 @@
           </table>
         </div>
       </section>
+
+      <section class="master-section" aria-labelledby="past-heading">
+        <h2 id="past-heading" class="section-label">Past competitions</h2>
+        <p class="master-help">Competitions you archived with <strong>End competition</strong>. They're hidden from the lists above but kept on this phone until you delete them.</p>
+        <ul class="entry-list" id="past-list"></ul>
+        <p class="table-empty" id="past-empty">No archived competitions on this phone.</p>
+      </section>
     </div>
   </main>
 
@@ -171,6 +225,72 @@
       <button type="button" class="btn btn--small" data-close>Close</button>
     </div>
     <dl class="detail" id="detail-body"></dl>
+  </dialog>
+
+  <!-- Share the master list to scouts' phones -->
+  <dialog class="dialog dialog--qr" id="share-dialog" aria-labelledby="share-title">
+    <div class="dialog__head">
+      <h2 id="share-title" class="dialog__title">Share to scouts</h2>
+      <button type="button" class="btn btn--small" data-close>Done</button>
+    </div>
+    <fieldset class="share-choice">
+      <legend class="visually-hidden">What to share</legend>
+      <label><input type="radio" name="share-what" value="new" checked> <span id="share-new-label">New since last share</span></label>
+      <label><input type="radio" name="share-what" value="all"> <span id="share-all-label">Everything</span></label>
+    </fieldset>
+    <p class="dialog__hint" id="share-summary"></p>
+    <div class="qr-box" id="share-qr" role="img" aria-label="QR code"></div>
+    <p class="qr-part" id="share-part" aria-live="polite"></p>
+    <div class="qr-controls" id="share-controls">
+      <button type="button" class="btn btn--small" id="share-prev">Previous</button>
+      <button type="button" class="btn btn--small" id="share-pause">Pause</button>
+      <button type="button" class="btn btn--small" id="share-next">Next</button>
+    </div>
+    <p class="dialog__hint">On each scout's phone: open <strong>Master list</strong>, tap <strong>Scan QR codes</strong>, and point it here. Turn this screen's brightness up. Lots of codes? Use <strong>Share as file</strong> instead (AirDrop, Quick Share, or a message), then the scout taps <strong>Import files</strong>.</p>
+    <div class="dialog__actions">
+      <button type="button" class="btn" id="share-file-btn">Share as file</button>
+    </div>
+  </dialog>
+
+  <!-- Live list join code -->
+  <dialog class="dialog dialog--qr" id="live-join-dialog" aria-labelledby="live-join-title">
+    <div class="dialog__head">
+      <h2 id="live-join-title" class="dialog__title">Join the live list</h2>
+      <button type="button" class="btn btn--small" data-close>Done</button>
+    </div>
+    <p class="dialog__hint">Scouts: open <strong>Master list</strong>, tap <strong>Scan QR codes</strong>, and scan this. Or type the code under <strong>Live list</strong>.</p>
+    <div class="qr-box" id="live-join-qr" role="img" aria-label="Join code QR"></div>
+    <p class="qr-part live__code" id="live-join-code"></p>
+  </dialog>
+
+  <!-- End competition -->
+  <dialog class="dialog" id="end-dialog" aria-labelledby="end-title">
+    <form method="dialog" id="end-form">
+      <div class="dialog__head">
+        <h2 id="end-title" class="dialog__title">End competition</h2>
+        <button type="button" class="btn btn--small" data-close>Cancel</button>
+      </div>
+      <p class="dialog__hint" id="end-summary"></p>
+      <div class="line-field line-field--stack end-name">
+        <label for="end-name">Name</label>
+        <input type="text" id="end-name" maxlength="80" autocomplete="off">
+      </div>
+      <fieldset class="share-choice">
+        <legend class="end-legend">What to do with the list</legend>
+        <label><input type="radio" name="end-mode" value="archive" checked> <span><strong>Archive</strong>: hide it, keep it on this phone under Past competitions (can restore)</span></label>
+        <label><input type="radio" name="end-mode" value="delete"> <span><strong>Delete</strong>: remove it from this phone for good</span></label>
+      </fieldset>
+      <fieldset class="share-choice">
+        <legend class="end-legend">Also</legend>
+        <label><input type="checkbox" id="end-own" checked> <span>Delete this phone's own saved scouting sheets (<span id="end-own-count">0</span>)</span></label>
+        <label><input type="checkbox" id="end-rankings" checked> <span>Clear the FTCScout event rankings</span></label>
+      </fieldset>
+      <p class="dialog__hint">This only changes this phone. Each scout ends the competition on their own phone too. Your partner profile is kept.</p>
+      <p class="dialog__hint is-warning" id="end-live-note" hidden>This phone runs the live list, so ending the competition also clears these entries from scouts' live lists.</p>
+      <div class="dialog__actions">
+        <button type="submit" class="btn btn--danger" id="end-confirm" value="end">End competition</button>
+      </div>
+    </form>
   </dialog>
 
   <!-- Partner profile editor -->
@@ -204,9 +324,14 @@
   <script src="report.js"></script>
   <script src="compat.js"></script>
   <script src="ftcscout.js"></script>
+  <script src="competition.js"></script>
+  <script src="sync-config.js"></script>
+  <script src="sync.js"></script>
+  <script src="vendor/qrcode.js"></script>
   <script src="vendor/jsQR.js"></script>
   <script src="partner.js"></script>
   <script src="rankings.js"></script>
+  <script src="live.js"></script>
   <script src="master.js"></script>
   <script src="pwa.js"></script>
 </body>
