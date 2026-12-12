@@ -6,6 +6,6 @@
    the database rules in firebase-rules.json. Never put a service-account key
    or database secret here. */
 window.BIOBUZZ_SYNC_CONFIG = {
-  apiKey: "",
-  databaseURL: ""
+  apiKey: "AIzaSyBfIAbgG9BbYtAmdSoRSPfWB4VhPWufCOc",
+  databaseURL: "https://raider-radar-15db6-default-rtdb.firebaseio.com"
 };
