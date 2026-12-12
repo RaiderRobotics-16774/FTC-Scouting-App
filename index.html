@@ -18,7 +18,10 @@
 <body>
   <header class="app-bar" aria-label="Sheet actions">
     <div class="app-bar__inner">
-      <p class="save-status" id="save-status" role="status" aria-live="polite">Changes save on this device.</p>
+      <div class="app-bar__brand">
+        <img class="app-bar__logo" src="icons/robot.svg" alt="" width="36" height="36">
+        <p class="save-status" id="save-status" role="status" aria-live="polite">Changes save on this device.</p>
+      </div>
       <div class="app-bar__actions">
         <button type="button" class="btn btn--primary" id="save-entry-btn">Save entry</button>
         <button type="button" class="btn" id="new-entry-btn">New entry</button>

@@ -18,7 +18,10 @@
 <body class="master">
   <header class="app-bar" aria-label="Master list actions">
     <div class="app-bar__inner">
-      <p class="save-status" id="status" role="status" aria-live="polite">Offline • master list saves on this device.</p>
+      <div class="app-bar__brand">
+        <img class="app-bar__logo" src="icons/robot.svg" alt="" width="36" height="36">
+        <p class="save-status" id="status" role="status" aria-live="polite">Offline • master list saves on this device.</p>
+      </div>
       <div class="app-bar__actions">
         <a class="btn btn--link" href="index.html">Scouting sheet</a>
         <button type="button" class="btn" id="install-btn" hidden>Install app</button>
