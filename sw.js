@@ -6,7 +6,7 @@
    Bump CACHE_VERSION when the file list changes. */
 "use strict";
 
-var CACHE_VERSION = "biobuzz-v7";
+var CACHE_VERSION = "biobuzz-v8";
 var NETWORK_TIMEOUT_MS = 3500;
 
 var ASSETS = [
@@ -29,6 +29,7 @@ var ASSETS = [
   "rankings.js",
   "live.js",
   "pwa.js",
+  "secret.js",
   "manifest.webmanifest",
   "vendor/qrcode.js",
   "vendor/jsQR.js",

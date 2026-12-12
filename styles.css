@@ -80,7 +80,42 @@ button, input, textarea { font: inherit; color: inherit; }
 
 /* Team robot mascot in the top-left corner */
 .app-bar__brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 200px; }
-.app-bar__logo { width: 36px; height: 36px; flex: none; display: block; }
+.app-bar__logo {
+  width: 36px; height: 36px; flex: none; display: block;
+  cursor: pointer;
+  touch-action: manipulation; /* fast taps don't zoom the page */
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none; -webkit-user-drag: none;
+}
+
+/* Sean's secret menu (secret.js) */
+.secret-toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 50;
+  max-width: calc(100vw - 24px);
+  padding: 10px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--honey, #ffc82c);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+}
+.secret-toast[hidden] { display: none; }
+.secret-menu .dialog__title { font-size: 18px; }
+.secret-info { margin-bottom: 12px; }
+.secret-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.secret-note { min-height: 1.3em; margin: 10px 0 0; font-size: 13.5px; font-weight: 600; }
+
+.robot-party .app-bar__logo { animation: robot-spin .6s linear infinite; }
+.robot-party .secret-menu { animation: robot-bounce .5s ease-in-out infinite alternate; }
+@keyframes robot-spin { to { transform: rotate(360deg); } }
+@keyframes robot-bounce { to { transform: translateY(-8px); } }
 
 .btn {
   appearance: none;
