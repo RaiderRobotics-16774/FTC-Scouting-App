@@ -6,7 +6,7 @@
    Bump CACHE_VERSION when the file list changes. */
 "use strict";
 
-var CACHE_VERSION = "biobuzz-v8";
+var CACHE_VERSION = "biobuzz-v9";
 var NETWORK_TIMEOUT_MS = 3500;
 
 var ASSETS = [
@@ -35,6 +35,7 @@ var ASSETS = [
   "vendor/jsQR.js",
   "icons/icon.svg",
   "icons/robot.svg",
+  "icons/secret/og-developer.jpg",
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/icon-maskable-192.png",

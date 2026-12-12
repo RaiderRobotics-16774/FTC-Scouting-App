@@ -112,6 +112,62 @@ button, input, textarea { font: inherit; color: inherit; }
 .secret-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .secret-note { min-height: 1.3em; margin: 10px 0 0; font-size: 13.5px; font-weight: 600; }
 
+.secret-heading { margin: 14px 0 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-soft); }
+.btn--og { background: linear-gradient(90deg, #ffc82c, #f36f24); border-color: var(--ink); font-weight: 800; }
+.btn--og:hover { background: linear-gradient(90deg, #ffd65c, #f58a4c); }
+
+/* OG developer tribute */
+.og-dev { width: min(380px, calc(100vw - 24px)); text-align: center; }
+.og-dev__figure { margin: 0; }
+.og-dev__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 4px solid var(--honey, #ffc82c);
+  border-radius: 10px;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.og-dev__caption { margin-top: 12px; font-size: 20px; font-weight: 800; line-height: 1.35; }
+
+/* Bee storm */
+.bee-storm { position: fixed; inset: 0; z-index: 2000; pointer-events: none; overflow: hidden; }
+.bee-storm span {
+  position: absolute;
+  top: -50px;
+  animation-name: bee-fall;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@keyframes bee-fall {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(30px, 55vh) rotate(20deg); }
+  100% { transform: translate(-20px, 110vh) rotate(-15deg); }
+}
+
+/* Robby walk */
+.robby-walk {
+  position: fixed;
+  bottom: 12px;
+  left: -140px;
+  width: 120px;
+  height: 120px;
+  z-index: 2000;
+  pointer-events: none;
+  animation: robby-walk 4s linear forwards, robby-bob .25s ease-in-out infinite alternate;
+}
+@keyframes robby-walk { to { left: calc(100vw + 20px); } }
+@keyframes robby-bob { to { translate: 0 -10px; } }
+
+/* Hacker mode */
+body.hacker-mode,
+body.hacker-mode * {
+  background-color: #000 !important;
+  background-image: none !important;
+  color: #33ff66 !important;
+  border-color: #1f7a3a !important;
+  font-family: ui-monospace, Menlo, Consolas, monospace !important;
+}
+
 .robot-party .app-bar__logo { animation: robot-spin .6s linear infinite; }
 .robot-party .secret-menu { animation: robot-bounce .5s ease-in-out infinite alternate; }
 @keyframes robot-spin { to { transform: rotate(360deg); } }

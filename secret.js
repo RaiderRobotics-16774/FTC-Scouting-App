@@ -2,8 +2,10 @@
    5 times for a hint at the bottom of the screen, 10 times to open it.
    Taps more than 2 seconds apart start the count over.
 
-   Inside: app info, back up / restore everything on this phone, get the
-   newest version, robot party, and erase everything. The live-list
+   Inside: an OG developer tribute to Sean; fun buttons (robot party, bee
+   storm, Robby walk, Robby talks, beep boop song, scouting fortune, fun
+   stats, hacker mode); and tools (app info, back up / restore everything
+   on this phone, get the newest version, erase everything). The live-list
    sign-in (a credential) is never put in a backup. */
 (function (root, factory) {
   "use strict";
@@ -74,6 +76,61 @@
     return out;
   }
 
+  function parseList(raw) {
+    try {
+      var d = JSON.parse(raw);
+      return d && Array.isArray(d.entries) ? d.entries.filter(function (e) { return e && typeof e === "object"; }) : [];
+    } catch (err) {
+      return [];
+    }
+  }
+
+  function top(counts) {
+    var best = null;
+    Object.keys(counts).forEach(function (k) {
+      if (!best || counts[k] > best.count) best = { name: k, count: counts[k] };
+    });
+    return best;
+  }
+
+  // Fun numbers from a list of entries. groups = ScoutSchema.GROUPS for
+  // nice checkbox names (optional).
+  function funStats(entries, groups) {
+    var teams = {};
+    var scouts = {};
+    var boxes = {};
+    var ticked = 0;
+    var labels = {};
+    (groups || []).forEach(function (g) {
+      g.options.forEach(function (o) { labels[g.name + ":" + o.value] = g.label + " " + o.label; });
+    });
+    var groupNames = groups ? groups.map(function (g) { return g.name; }) : ["auto", "intake", "shooting", "endgame", "defense"];
+    (entries || []).forEach(function (e) {
+      var team = String(e.teamNumber || "").trim();
+      if (team) teams[team] = (teams[team] || 0) + 1;
+      String(e.scouts || "").split(/[,&/]| and /).forEach(function (n) {
+        var name = n.trim();
+        if (name) scouts[name] = (scouts[name] || 0) + 1;
+      });
+      groupNames.forEach(function (g) {
+        if (!Array.isArray(e[g])) return;
+        e[g].forEach(function (v) {
+          var key = g + ":" + v;
+          ticked++;
+          boxes[labels[key] || key] = (boxes[labels[key] || key] || 0) + 1;
+        });
+      });
+    });
+    return {
+      entries: (entries || []).length,
+      teams: Object.keys(teams).length,
+      boxes: ticked,
+      topTeam: top(teams),
+      topScout: top(scouts),
+      topBox: top(boxes)
+    };
+  }
+
   function countEntries(raw, field) {
     try {
       var d = JSON.parse(raw);
@@ -133,19 +190,165 @@
         '<button type="button" class="btn btn--small" data-secret="close">Close</button>' +
       "</div>" +
       '<p class="dialog__hint">Shh. You found it. Nobody else knows this is here.</p>' +
+      '<h3 class="secret-heading">Sean\'s corner</h3>' +
+      '<div class="secret-actions">' +
+        '<button type="button" class="btn btn--og" data-secret="og">⭐ OG developer</button>' +
+      "</div>" +
+      '<h3 class="secret-heading">Fun</h3>' +
+      '<div class="secret-actions">' +
+        '<button type="button" class="btn" data-secret="party">🎉 Robot party</button>' +
+        '<button type="button" class="btn" data-secret="bees">🐝 Bee storm</button>' +
+        '<button type="button" class="btn" data-secret="walk">🚶 Robby walk</button>' +
+        '<button type="button" class="btn" data-secret="speak">🗣️ Robby talks</button>' +
+        '<button type="button" class="btn" data-secret="song">🎵 Beep boop song</button>' +
+        '<button type="button" class="btn" data-secret="fortune">🥠 Scouting fortune</button>' +
+        '<button type="button" class="btn" data-secret="stats">📊 Fun stats</button>' +
+        '<button type="button" class="btn" data-secret="hacker" aria-pressed="false">💻 Hacker mode</button>' +
+      "</div>" +
+      '<p class="secret-note" id="secret-note" role="status" aria-live="polite"></p>' +
+      '<h3 class="secret-heading">Tools</h3>' +
       '<dl class="detail secret-info" id="secret-info"></dl>' +
       '<div class="secret-actions">' +
         '<button type="button" class="btn" data-secret="backup">Back up everything</button>' +
         '<label class="btn">Restore backup<input type="file" accept=".json,application/json" class="visually-hidden" data-secret="restore"></label>' +
         '<button type="button" class="btn" data-secret="update">Get newest version</button>' +
-        '<button type="button" class="btn" data-secret="party">Robot party</button>' +
         '<button type="button" class="btn btn--danger" data-secret="erase">Erase everything on this phone</button>' +
-      "</div>" +
-      '<p class="secret-note" id="secret-note" role="status" aria-live="polite"></p>';
+      "</div>";
     doc.body.appendChild(d);
+
+    // OG developer tribute
+    var og = doc.createElement("dialog");
+    og.className = "dialog og-dev";
+    og.setAttribute("aria-labelledby", "og-title");
+    og.innerHTML =
+      '<div class="dialog__head">' +
+        '<h2 id="og-title" class="dialog__title">⭐ OG developer</h2>' +
+        '<button type="button" class="btn btn--small" data-og="close">Close</button>' +
+      "</div>" +
+      '<figure class="og-dev__figure">' +
+        '<img class="og-dev__photo" src="icons/secret/og-developer.jpg" alt="Sean, the OG developer" width="483" height="590">' +
+        '<figcaption class="og-dev__caption">OG developer Sean<br>never forgotten ☹️</figcaption>' +
+      "</figure>";
+    doc.body.appendChild(og);
+    og.addEventListener("click", function (evt) {
+      if (evt.target.closest('[data-og="close"]') || evt.target === og) og.close();
+    });
 
     var note = d.querySelector("#secret-note");
     function say(text) { note.textContent = text; }
+
+    function calm() {
+      return Boolean(win.matchMedia && win.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    }
+
+    function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+
+    // ---------- Fun ----------
+
+    function beeStorm() {
+      if (calm()) { say("🐝 Bzzz! (Bees stay home because this phone asks for less motion.)"); return; }
+      var layer = doc.createElement("div");
+      layer.className = "bee-storm";
+      layer.setAttribute("aria-hidden", "true");
+      for (var i = 0; i < 40; i++) {
+        var b = doc.createElement("span");
+        b.textContent = pick(["🐝", "🐝", "🐝", "🌼", "🍯"]);
+        b.style.left = Math.round(Math.random() * 100) + "vw";
+        b.style.animationDelay = (Math.random() * 1.5).toFixed(2) + "s";
+        b.style.animationDuration = (2.2 + Math.random() * 2).toFixed(2) + "s";
+        b.style.fontSize = Math.round(18 + Math.random() * 22) + "px";
+        layer.appendChild(b);
+      }
+      doc.body.appendChild(layer);
+      say("🐝 BIOBUZZ! The hive has been released.");
+      setTimeout(function () { layer.remove(); }, 5000);
+    }
+
+    function robbyWalk() {
+      if (calm()) { say("🤖 Robby waves hello. (He's walking slowly because this phone asks for less motion.)"); return; }
+      var r = doc.createElement("img");
+      r.src = "icons/robot.svg";
+      r.alt = "";
+      r.className = "robby-walk";
+      doc.body.appendChild(r);
+      d.close(); // get out of Robby's way
+      setTimeout(function () { r.remove(); }, 4200);
+    }
+
+    var LINES = [
+      "Beep boop. I am Raider Robby.",
+      "Scout every match. Even the boring ones.",
+      "Hive tip detected. Excellent.",
+      "Remember to tap save entry.",
+      "Sean built me. Beep.",
+      "My favorite food is pollen.",
+      "Alliance selection is just friendship with extra steps.",
+      "Calculating partner compatibility. Result: you are awesome."
+    ];
+
+    function robbyTalks() {
+      var line = pick(LINES);
+      say("🤖 “" + line + "”");
+      if (win.speechSynthesis && typeof win.SpeechSynthesisUtterance === "function") {
+        var u = new win.SpeechSynthesisUtterance(line);
+        u.pitch = 0.4;
+        u.rate = 0.9;
+        win.speechSynthesis.cancel();
+        win.speechSynthesis.speak(u);
+      }
+    }
+
+    function beepSong() {
+      var Ctx = win.AudioContext || win.webkitAudioContext;
+      if (!Ctx) { say("🎵 Beep boop beep! (This browser can't play sounds.)"); return; }
+      var ctx = new Ctx();
+      var notes = [523, 659, 784, 659, 523, 392, 523, 1047]; // C E G E C G C C
+      notes.forEach(function (f, i) {
+        var o = ctx.createOscillator();
+        var g = ctx.createGain();
+        o.type = "square";
+        o.frequency.value = f;
+        var t = ctx.currentTime + i * 0.16;
+        g.gain.setValueAtTime(0.06, t);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+        o.connect(g);
+        g.connect(ctx.destination);
+        o.start(t);
+        o.stop(t + 0.15);
+      });
+      setTimeout(function () { if (ctx.close) ctx.close(); }, notes.length * 160 + 400);
+      say("🎵 Beep boop beep boop BEEEP!");
+    }
+
+    var FORTUNES = [
+      "A team with a quiet auto will surprise you in eliminations.",
+      "The robot that never drops pollen is worth more than the one that scores fast.",
+      "Check the defense column before you pick. Trust me.",
+      "Your next scouted match will contain a HIVE TIP.",
+      "A great partner is one whose endgame you never have to worry about.",
+      "Write match notes now. Future you will say thanks.",
+      "The team ranked 12th might be the best pick on the board.",
+      "Lucky numbers: 16774."
+    ];
+
+    function hackerMode(btn) {
+      var on = doc.body.classList.toggle("hacker-mode");
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      say(on ? "💻 ACCESS GRANTED. Welcome to the mainframe." : "💻 Back to normal.");
+    }
+
+    function showStats() {
+      var get = function (k) { try { return storage.getItem(k); } catch (e) { return null; } };
+      var list = parseList(get("biobuzz-master:v1"));
+      var source = "master list";
+      if (!list.length) { list = parseList(get("biobuzz-entries:v1")); source = "saved sheets"; }
+      var s = funStats(list, win.ScoutSchema && win.ScoutSchema.GROUPS);
+      if (!s.entries) { say("📊 No scouting data on this phone yet. Go scout something!"); return; }
+      say("📊 From the " + source + ": " + s.entries + " entries, " + s.teams + " teams, " + s.boxes + " boxes ticked." +
+        (s.topTeam ? " Most scouted: team " + s.topTeam.name + " (" + s.topTeam.count + ")." : "") +
+        (s.topScout ? " Busiest scout: " + s.topScout.name + " (" + s.topScout.count + ")." : "") +
+        (s.topBox ? " Most seen: " + s.topBox.name + " (" + s.topBox.count + "×)." : ""));
+    }
 
     function info() {
       var dl = d.querySelector("#secret-info");
@@ -235,6 +438,14 @@
         Promise.all(jobs).catch(function () {}).then(function () { win.location.reload(); });
       }
       if (what === "party") party();
+      if (what === "og") og.showModal();
+      if (what === "bees") beeStorm();
+      if (what === "walk") robbyWalk();
+      if (what === "speak") robbyTalks();
+      if (what === "song") beepSong();
+      if (what === "fortune") say("🥠 " + pick(FORTUNES));
+      if (what === "stats") showStats();
+      if (what === "hacker") hackerMode(t);
       if (what === "erase") {
         if (!win.confirm("Erase EVERYTHING this app saved on this phone?\n\nSaved sheets, the master list, past competitions, partner profile, rankings, and live-list settings. This can't be undone.")) return;
         if (!win.confirm("Really? Last chance. Tap Back up everything first if you're not sure.")) return;
@@ -281,6 +492,7 @@
     hintText: hintText,
     buildBackup: buildBackup,
     readBackup: readBackup,
+    funStats: funStats,
     mount: mount
   };
 });

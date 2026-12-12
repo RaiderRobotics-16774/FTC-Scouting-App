@@ -54,3 +54,19 @@ test("restore refuses other files and drops unsafe keys", () => {
   });
   assert.deepEqual(pairs, { "biobuzz-master:v1": "{}" });
 });
+
+test("fun stats count teams, scouts, and ticked boxes", () => {
+  const Schema = require("../schema.js");
+  const s = M.funStats([
+    { teamNumber: "16774", scouts: "Ana, Ben", auto: ["leave", "hive-tip"], endgame: ["park"] },
+    { teamNumber: "16774", scouts: "Ana", auto: ["leave"] },
+    { teamNumber: "999", scouts: "", auto: [] }
+  ], Schema.GROUPS);
+  assert.equal(s.entries, 3);
+  assert.equal(s.teams, 2);
+  assert.equal(s.boxes, 4);
+  assert.deepEqual(s.topTeam, { name: "16774", count: 2 });
+  assert.deepEqual(s.topScout, { name: "Ana", count: 2 });
+  assert.deepEqual(s.topBox, { name: "Auto LEAVE", count: 2 });
+  assert.equal(M.funStats([]).topTeam, null);
+});
